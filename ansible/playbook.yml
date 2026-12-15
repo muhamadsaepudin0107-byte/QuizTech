@@ -1,0 +1,19 @@
+---
+- name: Konfigurasi Server QuizTech
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Update package Ubuntu
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Pastikan konfigurasi Nginx valid
+      command: nginx -t
+      changed_when: false
